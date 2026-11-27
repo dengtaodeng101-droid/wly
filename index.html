@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100713">
+<title>王靓玥 · 心动相册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100713;color:#fff1f5;font-family:system-ui,"Microsoft YaHei",sans-serif}
+.scene{position:relative;isolation:isolate;height:100svh;min-height:390px;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#431128 0%,#220c20 43%,#100713 76%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+h1{position:absolute;top:clamp(22px,6vh,66px);left:0;right:0;margin:0;text-align:center;font-family:"Songti SC",SimSun,serif;font-size:clamp(2.1rem,6vw,4rem);font-weight:400;letter-spacing:.28em;text-indent:.28em;pointer-events:none;text-shadow:0 0 28px #db5583a0}
+.scene-controls{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;display:grid;justify-items:center;gap:10px;pointer-events:none}
+p{margin:0;color:#efb4ca;font-size:.83rem;letter-spacing:.12em}
+.controls{display:flex;gap:8px}
+button{pointer-events:auto;cursor:pointer;border:1px solid #b4537b;background:#321025e8;color:#fff1f5;padding:8px 16px;border-radius:100px;font:inherit;font-size:.87rem}
+button:hover{background:#64233e}button:focus-visible{outline:2px solid #ffd0de;outline-offset:3px}
+
+html{scroll-behavior:smooth}
+.album-link{pointer-events:auto;color:#ffd2e1;text-decoration:none;font-size:.9rem;border-bottom:1px solid #ad5d80;padding:3px 0}
+.album-link:hover{color:white}
+.album{width:min(960px,calc(100% - 36px));margin:auto;padding:64px 0 50px}
+h2{margin:0 0 26px;font-family:"Songti SC",SimSun,serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:400;color:#ffd7e4}
+.photos{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:12px}
+.photos button{display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden;text-align:left;border-radius:13px;background:#28121f}
+.photos img{width:100%;height:100%;min-height:0;aspect-ratio:1.2;object-fit:cover;display:block}
+.photos span{padding:8px 12px}
+.photos .portrait{grid-row:span 2}
+.photos .portrait img{flex:1;object-position:57% center}
+.photos button[data-photo="2"] img{object-position:center 30%}
+.back{display:inline-block;margin-top:24px}
+dialog{padding:0;border:1px solid #b4537b;border-radius:12px;background:#100713;max-width:94vw;max-height:92svh;overflow:hidden}
+dialog::backdrop{background:#0d0610e8}
+dialog img{display:block;max-width:92vw;max-height:88svh;object-fit:contain}
+#close-photo{position:absolute;right:8px;top:8px;font-size:1.2rem;padding:3px 12px}
+@media(max-width:600px){.photos{grid-template-columns:1fr 1fr}.photos .portrait{grid-row:auto;grid-column:span 2}.photos .portrait img{aspect-ratio:1.55}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script defer src="./heart.js"></script>
+</head>
+<body>
+<main>
+<section class="scene" id="home" aria-labelledby="title">
+<canvas id="scene" aria-label="由玫瑰色粒子组成的三维爱心"></canvas>
+<h1 id="title">王靓玥</h1>
+<div class="scene-controls">
+<p>拖动旋转 · 点击绽放</p>
+<div class="controls"><button id="spin">暂停旋转</button><button id="burst">绽放心动</button></div>
+<a class="album-link" href="#album">翻开心动相册 ↓</a>
+</div>
+<noscript>请启用 JavaScript 查看 3D 爱心。</noscript>
+</section>
+<section class="album" id="album" aria-labelledby="album-title">
+<h2 id="album-title">心动相册</h2>
+<div class="photos">
+  <button class="portrait" data-photo="3" type="button"><img src="./photos/3.webp" alt="粉色草帽" loading="lazy"><span>粉色草帽</span></button>
+  <button data-photo="2" type="button"><img src="./photos/2.webp" alt="窗边近照" loading="lazy"><span>窗边近照</span></button>
+  <button data-photo="4" type="button"><img src="./photos/4.webp" alt="小熊与甜点" loading="lazy"><span>小熊与甜点</span></button>
+  <button data-photo="0" type="button"><img src="./photos/0.webp" alt="湖边有风" loading="lazy"><span>湖边有风</span></button>
+  <button data-photo="7" type="button"><img src="./photos/7.webp" alt="草地和小羊" loading="lazy"><span>草地和小羊</span></button>
+</div>
+<a class="album-link back" href="#home">回到 3D 爱心 ↑</a>
+</section>
+</main>
+<dialog id="photo-viewer" aria-label="照片预览">
+  <button type="button" id="close-photo" aria-label="关闭照片预览">×</button>
+  <img alt="">
+</dialog>
+</body>
+</html>
